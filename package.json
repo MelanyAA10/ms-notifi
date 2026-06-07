@@ -1,0 +1,21 @@
+{
+  "name": "ms-notificaciones",
+  "version": "1.0.0",
+  "description": "Microservicio de notificaciones (BookLoop): consume eventos de Azure Queue Storage, los persiste en MongoDB y los emite en tiempo real por Socket.IO",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js"
+  },
+  "dependencies": {
+    "@azure/storage-queue": "^12.25.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
