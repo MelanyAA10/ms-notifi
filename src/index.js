@@ -2,6 +2,8 @@ const express = require('express');
 const http = require('http');
 const cors = require('cors');
 const { Server } = require('socket.io');
+const swaggerUi = require('swagger-ui-express');
+const swaggerSpec = require('./swagger');
 
 const config = require('./config');
 const { connectDB } = require('./db');
@@ -34,6 +36,9 @@ io.on('connection', (socket) => {
     console.log('[WS] Cliente desconectado:', socket.id);
   });
 });
+
+// --- Swagger ---
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 // --- Endpoints REST ---
 
